@@ -1,0 +1,40 @@
+author: xxx
+spring:
+  datasource:
+    username: root
+    password: rootpass
+    url: jdbc:mysql://127.0.0.1:3306/seata_order?characterEncoding=utf8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+
+    # 初始化时运行sql脚本
+    schema: classpath:sql/schema.sql
+    initialization-mode: never
+
+  # 设置 mybatis
+  mybatis:
+    mapper-locations: classpath:com/tulingxueyuan/order/mapper/*Mapper.xml
+    #config-location: classpath:mybatis-config.xml
+    typeAliasesPackage: com.tulingxueyuan.order.pojo
+    configuration:
+      mapUnderscoreToCamelCase: true
+
+  # file 模式的配置（Seata）
+  seata:
+    application-id: ${spring.application.name}
+    tx-service-group: ${spring.application.name}-group
+    service:
+      vgroup-mapping:
+        order-server-group: default
+      grouplist:
+        default: 127.0.0.1:8091
+
+  # SchedulerX 云端调度配置
+  cloud:
+    alicloud:
+      access-key: ${ALICLOUD_AK:your-ak}
+      secret-key: ${ALICLOUD_SK:your-sk}
+      region: cn-hangzhou   # 按照你开通的地域调整
+    schedulerx:
+      namespace: default    # 默认命名空间
+      app-name: order-server   # 必须和 spring.application.name 一致

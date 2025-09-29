@@ -1,0 +1,26 @@
+server:
+  port: 8011
+spring:
+  application:
+    name: stock-server
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.44.1:8848
+      config:
+        server-addr: 192.168.44.1:8848
+        file-extension: yaml
+  config:
+    import: nacos:stock-server
+
+
+seata:
+  application-id: ${spring.application.name}
+  tx-service-group: ${spring.application.name}-group
+  service:
+    vgroup-mapping:
+      stock-server-group: default
+    grouplist:
+      default: 127.0.0.1:8091
+
+

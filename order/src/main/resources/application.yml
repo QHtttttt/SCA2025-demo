@@ -1,0 +1,34 @@
+server:
+  port: 8010
+spring:
+  application:
+    name: order-server
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.44.1:8848
+      config:
+        server-addr: 192.168.44.1:8848
+        file-extension: yaml
+    sentinel:
+      transport:
+        # 添加sentinel的控制台地址
+        dashboard: 192.168.44.1:8081
+    schedulerx:
+      namespace: default
+      app-name: order-server
+    # endpoint:
+  config:
+    import: nacos:order-server
+
+
+
+seata:
+  application-id: ${spring.application.name}
+  tx-service-group: ${spring.application.name}-group
+  service:
+    vgroup-mapping:
+      order-server-group: default
+    grouplist:
+      default: 127.0.0.1:8091
+
